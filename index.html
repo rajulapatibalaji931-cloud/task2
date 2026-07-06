@@ -4,67 +4,68 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Quiz App</title>
-
-    <style>
-        *{
-            margin:0;
-            padding:0;
-            box-sizing:border-box;
-            font-family:Arial, sans-serif;
-        }
-
-        body{
-            background:linear-gradient(135deg, #4facfe, #00f2fe);
-        }
-
-        .container{
-            width:350px;
-            margin:120px auto;
-            background:#ffffff;
-            padding:30px;
-            border-radius:12px;
-            box-shadow:0 8px 20px rgba(0,0,0,0.2);
-        }
-
-        input{
-            width:100%;
-            padding:12px;
-            border:2px solid #4facfe;
-            border-radius:6px;
-            font-size:16px;
-            margin-bottom:20px;
-            outline:none;
-        }
-
-        input:focus{
-            border-color:#007bff;
-            box-shadow:0 0 8px rgba(0,123,255,0.4);
-        }
-
-        button{
-            width:100%;
-            padding:12px;
-            border:none;
-            border-radius:6px;
-            background:#007bff;
-            color:white;
-            font-size:16px;
-            font-weight:bold;
-            cursor:pointer;
-            transition:0.3s;
-        }
-
-        button:hover{
-            background:#0056b3;
-        }
-    </style>
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-    <div class="container">
-        <input type="text" placeholder="Enter your name">
-        <button>Submit</button>
+    <!-- Welcome Screen -->
+    <div class="container" id="welcomeScreen">
+        <h1>🧠 JavaScript Quiz App</h1>
+
+        <input
+            type="text"
+            id="username"
+            placeholder="Enter Your Name"
+        >
+
+        <button id="startBtn">Start Quiz</button>
     </div>
+
+    <!-- Quiz Screen -->
+    <div class="container hidden" id="quizScreen">
+
+        <div class="top-bar">
+            <h2 id="playerName"></h2>
+            <div id="timer">Time : 30s</div>
+        </div>
+
+        <div class="progress">
+            <div id="progressBar"></div>
+        </div>
+
+        <h3 id="questionCount"></h3>
+
+        <h2 id="question"></h2>
+
+        <div class="options">
+            <button class="option"></button>
+            <button class="option"></button>
+            <button class="option"></button>
+            <button class="option"></button>
+        </div>
+
+        <button id="nextBtn">Next Question</button>
+
+    </div>
+
+    <!-- Result Screen -->
+    <div class="container hidden" id="resultScreen">
+
+        <h1>🎉 Quiz Completed</h1>
+
+        <h2 id="resultName"></h2>
+
+        <h3 id="score"></h3>
+
+        <h3 id="percentage"></h3>
+
+        <h2 id="message"></h2>
+
+        <button id="restartBtn">Restart Quiz</button>
+
+    </div>
+
+    <script src="script.js"></script>
 
 </body>
 </html>
